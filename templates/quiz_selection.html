@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Select Subject - Placement Prep Quiz{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="mb-0">Select a Subject</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('start_quiz', subject='Operating System') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                        <div>
+                            <span class="fs-5">🖥️ Operating System</span>
+                            <div class="text-muted small">Processes, Memory, Scheduling</div>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">Start</span>
+                    </a>
+                    <a href="{{ url_for('start_quiz', subject='DSA') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                        <div>
+                            <span class="fs-5">📊 Data Structures & Algorithms</span>
+                            <div class="text-muted small">Arrays, Trees, Graphs, Sorting</div>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">Start</span>
+                    </a>
+                    <a href="{{ url_for('start_quiz', subject='Computer Networks') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                        <div>
+                            <span class="fs-5">🌐 Computer Networks</span>
+                            <div class="text-muted small">OSI Model, TCP/IP, Protocols</div>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">Start</span>
+                    </a>
+                    <a href="{{ url_for('start_quiz', subject='Aptitude') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                        <div>
+                            <span class="fs-5">🧮 Aptitude</span>
+                            <div class="text-muted small">Quantitative, Logical Reasoning</div>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">Start</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-3">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

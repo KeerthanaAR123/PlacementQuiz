@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Prerequisites - Placement Prep Quiz{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Prerequisites for Placement Preparation</h2>
+        <p class="lead">Master these fundamental concepts before attempting quizzes in each subject.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <!-- Operating System Prerequisites -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5>🖥️ Operating System Fundamentals</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Basic Concepts:</strong> Understand processes, threads, and concurrency</li>
+                    <li><strong>Memory Management:</strong> Familiarity with paging, segmentation</li>
+                    <li><strong>File Systems:</strong> Basic file and directory structures</li>
+                    <li><strong>Quick Check:</strong> Can you explain process scheduling?</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DSA Prerequisites -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5>📊 Data Structures & Algorithms</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Data Structures:</strong> Arrays, linked lists, stacks, queues, trees, graphs</li>
+                    <li><strong>Algorithms:</strong> Sorting, searching, recursion basics</li>
+                    <li><strong>Time Complexity:</strong> Big O notation and efficiency</li>
+                    <li><strong>Practice:</strong> Solve simple algorithmic problems</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Computer Networks Prerequisites -->
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-white">
+                <h5>🌐 Computer Networks Basics</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Networking Concepts:</strong> OSI and TCP/IP models</li>
+                    <li><strong>Protocols:</strong> HTTP, FTP, SMTP, IP addressing</li>
+                    <li><strong>Data Transmission:</strong> Packet switching, routing basics</li>
+                    <li><strong>Example:</strong> What is the function of a router?</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Aptitude Prerequisites -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5>🧮 Aptitude Essentials</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Mathematical Foundations:</strong> Arithmetic, percentages, ratios</li>
+                    <li><strong>Logical Reasoning:</strong> Patterns, sequences, problem-solving techniques</li>
+                    <li><strong>Basic Algebra & Geometry:</strong> Simple equations, shapes</li>
+                    <li><strong>Quick Exercise:</strong> Calculate percentage increase/decrease</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5>🎯 Quick Self-Assessment</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Before starting quizzes, can you confidently:</strong></p>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="check1">
+                    <label class="form-check-label" for="check1">
+                        Explain OS concepts like processes and memory
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="check2">
+                    <label class="form-check-label" for="check2">
+                        Understand common data structures and algorithms
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="check3">
+                    <label class="form-check-label" for="check3">
+                        Describe basic networking protocols
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="check4">
+                    <label class="form-check-label" for="check4">
+                        Solve basic aptitude and reasoning problems
+                    </label>
+                </div>
+
+                <div class="mt-3">
+                    <div class="alert alert-success">
+                        <small>If you checked all boxes, you're ready for tutorials and quizzes!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-body text-center">
+                <h6>Next Steps</h6>
+                <a href="{{ url_for('tutorials') }}" class="btn btn-primary btn-sm mb-2 d-block">Watch Tutorials</a>
+                <!-- FIXED LINK BELOW -->
+                <a href="{{ url_for('quiz_selection') }}" class="btn btn-success btn-sm d-block">Take Quizzes</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

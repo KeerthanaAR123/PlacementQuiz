@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section text-center py-5 mb-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold text-primary">Welcome to Placement Prep Quiz Portal</h1>
+        <p class="lead">Master core CS subjects and aptitude for placement success</p>
+        
+        {% if not session.get('username') %}
+            <div class="mt-4">
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">Login</a>
+            </div>
+        {% else %}
+            <div class="mt-4">
+                {% if session.get('role') == 'admin' %}
+                    <a href="{{ url_for('admin_panel') }}" class="btn btn-dark btn-lg">Go to Admin Panel</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row row-cols-1 row-cols-md-4 g-4 justify-content-center">
+        <!-- Operating System -->
+        <div class="col d-flex">
+            <div class="card h-100 feature-card w-100 border-0 shadow-sm">
+                <div class="card-body text-center d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="feature-icon text-primary">🖥️</div>
+                        <h5 class="card-title">Operating System</h5>
+                        <p class="card-text text-muted">Review foundational OS concepts and watch curated tutorials.</p>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="{{ url_for('tutorials') }}" class="btn btn-outline-primary">View Tutorials</a>
+                        <a href="{{ url_for('prerequisites') }}" class="btn btn-outline-secondary">View Prerequisites</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- DSA -->
+        <div class="col d-flex">
+            <div class="card h-100 feature-card w-100 border-0 shadow-sm">
+                <div class="card-body text-center d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="feature-icon text-primary">📊</div>
+                        <h5 class="card-title">DSA</h5>
+                        <p class="card-text text-muted">Learn essential data structures and algorithms for placements.</p>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="{{ url_for('tutorials') }}" class="btn btn-outline-primary">View Tutorials</a>
+                        <a href="{{ url_for('prerequisites') }}" class="btn btn-outline-secondary">View Prerequisites</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Computer Networks -->
+        <div class="col d-flex">
+            <div class="card h-100 feature-card w-100 border-0 shadow-sm">
+                <div class="card-body text-center d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="feature-icon text-primary">🌐</div>
+                        <h5 class="card-title">Computer Networks</h5>
+                        <p class="card-text text-muted">Master protocols, models, and security for interviews.</p>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="{{ url_for('tutorials') }}" class="btn btn-outline-primary">View Tutorials</a>
+                        <a href="{{ url_for('prerequisites') }}" class="btn btn-outline-secondary">View Prerequisites</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Aptitude -->
+        <div class="col d-flex">
+            <div class="card h-100 feature-card w-100 border-0 shadow-sm">
+                <div class="card-body text-center d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="feature-icon text-primary">🧮</div>
+                        <h5 class="card-title">Aptitude</h5>
+                        <p class="card-text text-muted">Sharpen reasoning and problem-solving for campus placement.</p>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="{{ url_for('tutorials') }}" class="btn btn-outline-primary">View Tutorials</a>
+                        <a href="{{ url_for('prerequisites') }}" class="btn btn-outline-secondary">View Prerequisites</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Choose Section -->
+<div class="container mb-5">
+    <div class="card bg-light border-0 shadow-sm">
+        <div class="card-body py-5">
+            <h4 class="text-center mb-5">Why Choose Placement Prep Quiz?</h4>
+            <div class="row">
+                <div class="col-md-3 text-center mb-3">
+                    <div class="feature-icon text-primary">📊</div>
+                    <h5>Performance Analytics</h5>
+                    <p class="text-muted">Track your progress with detailed analytics and improvement suggestions.</p>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <div class="feature-icon text-primary">🏆</div>
+                    <h5>Comprehensive Testing</h5>
+                    <p class="text-muted">Multiple subjects and difficulty levels from basics to advanced problem solving.</p>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <div class="feature-icon text-primary">📱</div>
+                    <h5>User-Friendly</h5>
+                    <p class="text-muted">Clean, responsive design that works perfectly on all devices.</p>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <div class="feature-icon text-primary">🔒</div>
+                    <h5>Secure Learning</h5>
+                    <p class="text-muted">Personal accounts to save progress and compete with classmates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

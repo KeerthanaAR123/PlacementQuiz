@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Tutorials - Placement Prep Quiz{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>🎥 Video Tutorials for Placement Preparation</h2>
+        <p class="lead">Comprehensive learning resources covering fundamentals to advanced topics across subjects.</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Operating System Tutorials -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>🖥️ Operating System Basics</h5>
+            </div>
+            <div class="card-body">
+                <h6>1. Introduction to Operating Systems</h6>
+                <p class="text-muted">Understanding OS concepts and functions</p>
+                <a href="https://www.youtube.com/watch?v=_TpOHMCODXo&list=PLDzeHZWIZsTr3nwuTegHLa2qlI81QweYG" target="_blank" class="btn btn-sm btn-outline-primary">Find Videos</a>
+                <small class="d-block mt-2">Search Results | Various Educators</small>
+                
+                <hr>
+                
+                <h6>2. Process and Thread Management</h6>
+                <p class="text-muted">Learn about processes, threads, and scheduling</p>
+                <a href="https://www.youtube.com/watch?v=_TpOHMCODXo&list=PLDzeHZWIZsTr3nwuTegHLa2qlI81QweYG" target="_blank" class="btn btn-sm btn-outline-primary">Find Videos</a>
+                <small class="d-block mt-2">Search Results | In-Depth Tutorials</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- DSA Tutorials -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5>📊 Data Structures & Algorithms</h5>
+            </div>
+            <div class="card-body">
+                <h6>3. Introduction to Data Structures</h6>
+                <p class="text-muted">Learn about arrays, linked lists, stacks, and queues</p>
+                <a href="https://www.youtube.com/results?search_query=introduction+to+data+structures" target="_blank" class="btn btn-sm btn-outline-success">Find Videos</a>
+                <small class="d-block mt-2">Search Results | Programming Tutorials</small>
+                
+                <hr>
+                
+                <h6>4. Algorithm Basics and Sorting</h6>
+                <p class="text-muted">Understand common algorithms and sorting techniques</p>
+                <a href="https://www.youtube.com/results?search_query=sorting+algorithms+tutorial" target="_blank" class="btn btn-sm btn-outline-success">Find Videos</a>
+                <small class="d-block mt-2">Search Results | Algorithm Explanations</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Computer Networks Tutorials -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5>🌐 Computer Networks Fundamentals</h5>
+            </div>
+            <div class="card-body">
+                <h6>5. Networking Basics</h6>
+                <p class="text-muted">OSI and TCP/IP models explained</p>
+                <a href="https://www.youtube.com/results?search_query=networking+basics+osi+tcpip" target="_blank" class="btn btn-sm btn-outline-warning">Find Videos</a>
+                <small class="d-block mt-2">Search Results | Networking Tutorials</small>
+                
+                <hr>
+                
+                <h6>6. Network Protocols</h6>
+                <p class="text-muted">Learn about HTTP, FTP, SMTP and others</p>
+                <a href="https://www.youtube.com/results?search_query=network+protocols+tutorial" target="_blank" class="btn btn-sm btn-outline-warning">Find Videos</a>
+                <small class="d-block mt-2">Search Results | Protocol Explanations</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aptitude Tutorials -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5>🧮 Aptitude & Logical Reasoning</h5>
+            </div>
+            <div class="card-body">
+                <h6>7. Basic Mathematics Refresher</h6>
+                <p class="text-muted">Arithmetic, percentages, ratios essentials</p>
+                <a href="https://www.youtube.com/results?search_query=basic+mathematics+aptitude" target="_blank" class="btn btn-sm btn-outline-info">Find Videos</a>
+                <small class="d-block mt-2">Search Results | Aptitude Tutorials</small>
+                
+                <hr>
+                
+                <h6>8. Logical Reasoning & Problem Solving</h6>
+                <p class="text-muted">Pattern recognition and reasoning techniques</p>
+                <a href="https://www.youtube.com/results?search_query=logical+reasoning+aptitude+tutorial" target="_blank" class="btn btn-sm btn-outline-info">Find Videos</a>
+                <small class="d-block mt-2">Search Results | Logical Reasoning</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h5>📝 Suggested Study Plan</h5>
+                <p>Gradually build your skills by following tutorials and practicing quizzes across all subjects.</p>
+                <a href="{{ url_for('quiz_selection') }}" class="btn btn-success">Start Practicing</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <h6>💡 Note:</h6>
+            <p class="mb-0">These video links search on YouTube to show latest tutorials. Click "Find Videos" to explore up-to-date content in each topic.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

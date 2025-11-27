@@ -1,0 +1,26 @@
+{
+    "users": {
+        "admin": {
+            "password": "admin123",
+            "role": "admin"
+        }
+    },
+    "results": [
+        {
+            "username": "Keerthana",
+            "subject": "Operating System",
+            "score": 6,
+            "total": 15,
+            "percentage": 40.0,
+            "time_taken": 25.0
+        },
+        {
+            "username": "Keerthana",
+            "subject": "DSA",
+            "score": 3,
+            "total": 15,
+            "percentage": 20.0,
+            "time_taken": 25.0
+        }
+    ]
+}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            
+            <!-- Score Header -->
+            <div class="card shadow-sm mb-4 text-center border-0">
+                <div class="card-header bg-success text-white py-3">
+                    <h3>Quiz Complete!</h3>
+                    <p class="mb-0">{{ data.subject }} Assessment</p>
+                </div>
+                <div class="card-body py-4">
+                    <div class="row">
+                        <div class="col-4 border-end">
+                            <h1 class="text-primary display-4 fw-bold">{{ data.score }}</h1>
+                            <p class="text-muted text-uppercase small ls-1">Correct Answers</p>
+                        </div>
+                        <div class="col-4 border-end">
+                            <h1 class="text-success display-4 fw-bold">{{ "%.0f"|format(data.percentage) }}%</h1>
+                            <p class="text-muted text-uppercase small ls-1">Score Percentage</p>
+                        </div>
+                        <div class="col-4">
+                            <!-- FIXED: Shows Minutes and Seconds -->
+                            <h1 class="text-warning display-4 fw-bold">
+                                {% set mins = (data.time_taken / 60)|int %}
+                                {% set secs = (data.time_taken % 60)|int %}
+                                
+                                {% if mins > 0 %}
+                                    {{ mins }}<span class="fs-4">m</span> {{ secs }}<span class="fs-4">s</span>
+                                {% else %}
+                                    {{ secs }}<span class="fs-4">s</span>
+                                {% endif %}
+                            </h1>
+                            <p class="text-muted text-uppercase small ls-1">Time Taken</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Feedback & Areas for Improvement -->
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    {% if data.percentage >= 80 %}
+                        <div class="alert alert-success shadow-sm">
+                            <h4 class="alert-heading">🌟 Excellent Performance!</h4>
+                            <p>You demonstrated a strong understanding of {{ data.subject }}. You are ready for advanced topics!</p>
+                        </div>
+                    {% elif data.percentage >= 50 %}
+                        <div class="alert alert-info shadow-sm">
+                            <h4 class="alert-heading">👍 Good Effort!</h4>
+                            <p>You passed, but there is room for improvement. Review the questions you missed below.</p>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning shadow-sm">
+                            <h4 class="alert-heading">🚧 Areas for Improvement</h4>
+                            <p>It seems you struggled with some core concepts. We recommend:</p>
+                            <ul>
+                                <li>Reviewing <strong>{{ data.subject }} Fundamentals</strong>.</li>
+                                <li>Practicing more mock tests without time pressure first.</li>
+                                <li>Checking the "Tutorials" section for refresher videos.</li>
+                            </ul>
+                            <div class="mt-3">
+                                <a href="{{ url_for('tutorials') }}" class="btn btn-sm btn-dark">Go to Tutorials</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Detailed Answer Review -->
+            <h4 class="mb-3 text-secondary">Detailed Analysis</h4>
+            
+            {% for item in data.details %}
+            <div class="card mb-3 border-0 shadow-sm {{ 'border-start border-5 border-success' if item.is_correct else 'border-start border-5 border-danger' }}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h6 class="card-title fw-bold text-dark">Q{{ loop.index }}: {{ item.question }}</h6>
+                        {% if item.is_correct %}
+                            <span class="badge bg-success">Correct</span>
+                        {% else %}
+                            <span class="badge bg-danger">Incorrect</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row mt-3 bg-light p-3 rounded mx-1">
+                        <div class="col-md-6">
+                            <small class="text-muted d-block mb-1">Your Answer:</small>
+                            <span class="{{ 'text-success fw-bold' if item.is_correct else 'text-danger fw-bold' }}">
+                                {{ item.selected if item.selected else 'Not Answered' }}
+                            </span>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted d-block mb-1">Correct Answer:</small>
+                            <span class="text-success fw-bold">{{ item.correct }}</span>
+                        </div>
+                    </div>
+
+                    {% if item.explanation %}
+                    <div class="mt-3 small text-muted">
+                        <strong>💡 Explanation:</strong> {{ item.explanation }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-5 mb-5">
+                <a href="{{ url_for('quiz_selection') }}" class="btn btn-primary btn-lg px-5 shadow">Take Another Quiz</a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg px-5 ms-2">Back to Dashboard</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
